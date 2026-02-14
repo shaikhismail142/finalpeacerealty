@@ -1,0 +1,61 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # -------------------------------------------------
+    # SECURITY: BLOCK DIRECT ACCESS TO SENSITIVE FILES
+    # -------------------------------------------------
+    <FilesMatch "^(\\.env|\\.env\\..*|composer\\.(json|lock)|package(-lock)?\\.json|phpunit\\.xml|database\\.sql|db-config\\.php|error_log(\\.txt)?|.*\\.zip)$">
+        <IfModule mod_authz_core.c>
+            Require all denied
+        </IfModule>
+        <IfModule !mod_authz_core.c>
+            Order allow,deny
+            Deny from all
+        </IfModule>
+    </FilesMatch>
+
+    # Block internal directories from being served directly.
+    RewriteRule ^(vendor|storage|bootstrap|config|database|routes|app|platform|resources|tests|lang|includes)/ - [F,L]
+    RewriteRule ^admin/config/ - [F,L]
+    RewriteRule ^admin/model/(conn_db\\.php|add_property_debug\\.php|error_log)$ - [F,L]
+
+    # -------------------------------------------------
+    # 1. FORCE REDIRECT .php TO CLEAN URL (FRONTEND ONLY)
+    # -------------------------------------------------
+    RewriteCond %{THE_REQUEST} \s/+(.+?)\.php[\s?] [NC]
+    RewriteCond %{REQUEST_URI} !^/admin [NC]
+    RewriteRule ^ %1 [R=301,L]
+
+    # -------------------------------------------------
+    # 2. BLOCK /public FROM URL
+    # -------------------------------------------------
+    RewriteCond %{THE_REQUEST} /public/ [NC]
+    RewriteRule ^public/(.*)$ /$1 [R=301,L]
+
+    # -------------------------------------------------
+    # 3. ALLOW ADMIN (SKIP ALL REWRITES)
+    # -------------------------------------------------
+    RewriteCond %{REQUEST_URI} ^/admin(/|$) [NC]
+    RewriteRule ^ - [L]
+
+    # -------------------------------------------------
+    # 4. REMOVE TRAILING SLASH (FRONTEND)
+    # -------------------------------------------------
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [R=301,L]
+
+    # -------------------------------------------------
+    # 5. LOAD FRONTEND .php INTERNALLY
+    # -------------------------------------------------
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+)$ $1.php [L]
+
+    # -------------------------------------------------
+    # 6. LARAVEL FRONT CONTROLLER
+    # -------------------------------------------------
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>

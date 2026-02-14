@@ -1,0 +1,1062 @@
+/* ===============================
+   GLOBAL STYLES
+================================ */
+
+:root {
+    --gold: #ffd700;
+    --dark: #111111;
+    --gray: #666666;
+    --light-bg: #f8f9fa;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--dark);
+    background-color: var(--white);
+    line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+}
+
+a {
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+/* ===============================
+   HEADER
+================================ */
+
+.main-header .nav-link {
+    color: var(--dark);
+    font-weight: 500;
+}
+
+.main-header .nav-link:hover,
+.main-header .nav-link.active {
+    color: var(--gold);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--white);
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-weight: 500;
+    border: none;
+}
+
+.btn-gold:hover {
+    background: #b18d3d;
+    color: var(--white);
+}
+
+.btn-outline-gold {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 8px 18px;
+    border-radius: 4px;
+}
+
+.btn-outline-gold:hover {
+    background: var(--gold);
+    color: var(--white);
+}
+
+/* ===============================
+   HERO SECTION
+================================ */
+
+/* ===============================
+   HERO SECTION (FIXED)
+================================ */
+
+/* ===============================
+   HERO SECTION (HTML IMAGE)
+================================ */
+
+/* ===============================
+   HERO SECTION FULL FIX
+================================ */
+
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #000;
+}
+
+.hero-bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover;        /* 🔥 fills entire area */
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+}
+
+/* Background Image */
+.hero-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* Overlay */
+/*.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 2;
+    pointer-events: none; /* 🔥 FIX */
+/*}
+
+ Content 
+//.hero-content {
+   // position: relative;
+   // z-index: 3;
+}*/
+
+.hero-title {
+    font-size: 48px;
+    line-height: 1.25;
+    margin-bottom: 12px;
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    max-width: 600px;
+    color: #111;
+    margin-bottom: 28px;
+    color: #ffd700;
+}
+
+.property-search-box {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 32px;
+    }
+}
+
+
+/* ===============================
+   SECTION TITLE
+================================ */
+
+.section-title h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: var(--gray);
+}
+
+/* ===============================
+   PROPERTY CARD
+================================ */
+
+.property-card {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+    height: 100%;
+}
+
+.property-card:hover {
+    transform: translateY(-5px);
+}
+
+.property-info h5 {
+    margin-bottom: 5px;
+}
+
+.property-info .location {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.property-info .price {
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* ===============================
+   WHY CHOOSE US
+================================ */
+
+.icon-box {
+    padding: 30px;
+}
+
+.icon-box i {
+    font-size: 40px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+/* ===============================
+   COUNTER SECTION
+================================ */
+
+.counter-section {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                url('../assets/images/counter-bg.jpg') center/cover no-repeat;
+}
+
+.counter {
+    font-size: 42px;
+    color: var(--gold);
+}
+
+/* ===============================
+   TESTIMONIALS
+================================ */
+
+.testimonial-box {
+    background: var(--light-bg);
+    padding: 30px;
+    border-radius: 6px;
+    font-style: italic;
+}
+
+/* ===============================
+   NEWSLETTER
+================================ */
+
+.newsletter-section {
+    background: var(--gold);
+    color: var(--white);
+    padding: 60px 0;
+}
+
+.newsletter-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.newsletter-form input {
+    padding: 12px;
+    width: 280px;
+    border-radius: 4px;
+    border: none;
+}
+
+/* ===============================
+   FOOTER
+================================ */
+
+.footer-section {
+    font-size: 14px;
+    background-color: #f8f9fa !important;
+}
+
+.footer-title {
+    margin-bottom: 16px;
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.footer-text {
+    line-height: 1.7;
+}
+
+.footer-links li,
+.footer-contact li {
+    list-style: none;
+    margin-bottom: 10px;
+    color: #000000;
+}
+
+.footer-links a,
+.footer-contact a {
+    color: #000000;
+}
+
+.footer-links a:hover,
+.footer-contact a:hover {
+    color: var(--gold);
+}
+
+.footer-social a {
+    display: inline-block;
+    margin-right: 10px;
+    color: #000000;
+    font-size: 16px;
+}
+
+.footer-divider {
+    border-color: rgba(255,255,255,0.1);
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 32px;
+    }
+
+    .section-padding {
+        padding: 60px 0;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter-form input {
+        width: 100%;
+    }
+}
+
+
+/* FLOATING WHATSAPP BUTTON */
+/* ===============================
+   FLOATING WHATSAPP BUTTON (POLISHED)
+================================ */
+.whatsapp-float {
+    position: fixed;
+    width: 52px;
+    height: 52px;
+    bottom: 22px;
+    right: 22px;
+    background-color: #25D366;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    z-index: 999;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    background-color: #1ebe5b;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.whatsapp-float i {
+    line-height: 1;
+}
+
+
+
+/* PROPERTY FILTER */
+.filter-box {
+    background: #ffffff;
+    border-radius: 6px;
+}
+
+/* PROPERTY META */
+.property-meta {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.property-meta i {
+    color: var(--gold);
+}
+
+/* PROPERTY DETAILS */
+.property-box {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+}
+
+.property-features {
+    list-style: none;
+    padding: 0;
+}
+
+.property-features li {
+    margin-bottom: 8px;
+}
+
+.property-inquiry-box {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 6px;
+    position: sticky;
+    top: 100px;
+}
+
+.property-submit-form {
+    border-radius: 6px;
+}
+
+.property-submit-form label {
+    font-weight: 500;
+}
+
+/* ===============================
+   MOBILE HEADER BUTTON FIX
+================================ */
+
+@media (max-width: 991px) {
+
+    .navbar-nav {
+        align-items: stretch;
+    }
+
+    .mobile-btn {
+        margin-top: 12px; /* space between buttons */
+    }
+
+    .navbar-nav .btn {
+        text-align: center;
+        padding: 12px;
+        font-size: 15px;
+    }
+}
+
+/* ===============================
+   HERO TEXT ANIMATION
+================================ */
+
+.animate-hero {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.9s ease forwards;
+}
+
+.animate-hero.delay-1 {
+    animation-delay: 0.3s;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ===============================
+   HERO IMAGE
+================================ */
+.hero-section {
+    position: relative;
+    min-height: 90vh;
+    overflow: hidden;
+}
+
+.hero-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+}
+
+/* ===============================
+   HERO TEXT ANIMATION
+================================ */
+.animate-hero {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.9s ease forwards;
+}
+
+.animate-hero.delay-1 { animation-delay: .3s; }
+.animate-hero.delay-2 { animation-delay: .5s; }
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===============================
+   PROPERTY CARD ANIMATION
+================================ */
+.animate-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all .6s ease;
+}
+
+.animate-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===============================
+   PROPERTY IMAGE ZOOM
+================================ */
+.property-img {
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.property-img img {
+    width: 100%;
+    transition: transform .5s ease;
+}
+
+.property-card:hover img {
+    transform: scale(1.08);
+}
+
+/* ===============================
+   BROCHURE SECTION
+================================ */
+.brochure-section {
+    padding: 90px 0;
+    background: linear-gradient(135deg,#111,#2a2a2a);
+    color: #fff;
+}
+
+.animate-brochure {
+    opacity: 0;
+    transform: translateY(25px);
+    animation: fadeUp .8s ease forwards;
+}
+
+.animate-brochure.delay-1 { animation-delay: .2s; }
+.animate-brochure.delay-2 { animation-delay: .4s; }
+
+/* ===============================
+   MOBILE STICKY CTA
+================================ */
+.mobile-cta {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    z-index: 999;
+}
+
+.mobile-cta a {
+    flex: 1;
+    text-align: center;
+    padding: 14px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.cta-call { background: #ffd700; }
+.cta-whatsapp { background: #25D366; }
+
+
+/* ===============================
+   HERO ANIMATION & EFFECTS
+================================ */
+
+/* Background slow zoom */
+.hero-zoom {
+    animation: heroZoom 12s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+/* Text + box animation */
+.hero-animate {
+    opacity: 0;
+    transform: translateY(35px);
+    animation: heroFadeUp 1s ease forwards;
+}
+
+.hero-delay-1 { animation-delay: 0.3s; }
+.hero-delay-2 { animation-delay: 0.6s; }
+.hero-delay-3 { animation-delay: 0.9s; }
+
+@keyframes heroFadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Search box hover glow */
+.property-search-box {
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.property-search-box:hover {
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    transform: translateY(-3px);
+}
+
+/* Button micro-interaction */
+.btn-animate {
+    transition: all 0.3s ease;
+}
+
+.btn-animate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(201,162,77,0.5);
+}
+
+
+/* =====================================
+   HIGH-IMPACT HERO ANIMATIONS
+===================================== */
+
+/* 1️⃣ Heading POP animation */
+.hero-pop {
+    opacity: 0;
+    transform: scale(0.85);
+    animation: heroPop 1.2s ease forwards;
+}
+
+@keyframes heroPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    60% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Animated underline */
+.hero-underline {
+    display: block;
+    width: 0;
+    height: 4px;
+    margin-top: 10px;
+    background: linear-gradient(90deg, #ffd700, #ffd98e);
+    animation: underlineGrow 1s ease forwards;
+    animation-delay: 1s;
+}
+
+@keyframes underlineGrow {
+    to {
+        width: 180px;
+    }
+}
+
+/* 2️⃣ Subtitle slide from left */
+/*.hero-slide {
+    opacity: 0;
+    transform: translateX(-50px);
+    animation: heroSlide 1s ease forwards;
+    animation-delay: 0.6s;
+}*/
+
+@keyframes heroSlide {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 3️⃣ Floating search box (VERY NOTICEABLE) */
+.hero-float {
+    animation: floatBox 3s ease-in-out infinite;
+}
+
+@keyframes floatBox {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+/* 4️⃣ Pulsing CTA button */
+.hero-pulse {
+    animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 0 rgba(201,162,77,0.7);
+    }
+    70% {
+        box-shadow: 0 0 25px rgba(201,162,77,0.9);
+    }
+    100% {
+        box-shadow: 0 0 0 rgba(201,162,77,0.7);
+    }
+}
+
+
+/* ===============================
+   CONTACT PAGE SOCIAL ICONS
+================================ */
+
+.contact-social {
+    display: flex;
+    gap: 12px;
+}
+
+.social-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Brand Colors */
+.social-icon.facebook { background: #1877f2; }
+.social-icon.instagram { 
+    background: radial-gradient(circle at 30% 30%, #feda75, #d62976, #962fbf);
+}
+.social-icon.linkedin { background: #0a66c2; }
+.social-icon.whatsapp { background: #25D366; }
+
+/* Hover Animation */
+.social-icon:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.floating-social {
+    position: fixed;
+    top: 40%;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 999;
+}
+
+.floating-social a {
+    width: 42px;
+    height: 42px;
+    background: #ffd700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: transform 0.3s;
+}
+
+.floating-social a:hover {
+    transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+    .floating-social {
+        display: none;
+    }
+}
+
+/* ===============================
+   HERO IMAGE SLIDER
+================================ */
+
+.hero-slider {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.08);
+    transition: opacity 1.2s ease, transform 6s ease;
+}
+
+.hero-slide.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+@media (max-width: 768px) {
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-top: 8px;
+        margin-bottom: 24px;
+        color: #ffd700;
+    }
+}
+
+/* ===============================
+   YOUTUBE VIDEO GALLERY
+================================ */
+
+.video-card {
+    display: block;
+    text-decoration: none;
+    color: #111;
+}
+
+.video-thumb {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.video-thumb img {
+    width: 100%;
+    transition: transform 0.4s ease;
+}
+
+.video-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Play Icon */
+.play-icon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    color: #FFD700;
+    background: rgba(0,0,0,0.25);
+    transition: background 0.3s ease;
+}
+
+.video-card:hover .play-icon {
+    background: rgba(0,0,0,0.4);
+}
+
+.video-card h6 {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* ===============================
+   CONTINUOUS TESTIMONIAL SLIDER
+================================ */
+
+.testimonial-track-wrapper {
+    overflow: hidden;
+    width: 100%;
+}
+
+.testimonial-track {
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    animation: scrollTestimonials 35s linear infinite;
+}
+
+.testimonial-box {
+    min-width: 320px;
+    max-width: 320px;
+}
+
+/* Auto scroll animation */
+@keyframes scrollTestimonials {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Pause on hover (nice UX) */
+.testimonial-track-wrapper:hover .testimonial-track {
+    animation-play-state: paused;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .testimonial-box {
+        min-width: 280px;
+    }
+}
+
+.property-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 6px 6px 0 0;
+}
+
+
+/* Property details media */
+.property-media img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.property-media video {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* On mobile */
+@media (max-width: 768px) {
+    .property-media img {
+        max-height: 260px;
+    }
+
+    .property-media video {
+        max-height: 220px;
+    }
+}
+
+.property-details-list li {
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #444;
+}
+
+.property-details-list b {
+    color: #222;
+    font-weight: 600;
+}
+
+.property-description {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #333;
+    background: #fafafa;
+    padding: 16px;
+    border-radius: 6px;
+}
+
+
+/* ===============================
+   FOOTER CONTACT ALIGNMENT FIX
+================================ */
+.footer-contact {
+    padding: 0;
+    margin: 0;
+}
+
+.footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.footer-contact i {
+    min-width: 18px;
+    margin-top: 4px;
+    color: var(--gold);
+}
+
+
+.property-slider {
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    overflow: hidden;
+}
+
+.slides img {
+    width: 100%;
+    display: none;
+    border-radius: 10px;
+}
+
+.slides img.active {
+    display: block;
+}
+
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
